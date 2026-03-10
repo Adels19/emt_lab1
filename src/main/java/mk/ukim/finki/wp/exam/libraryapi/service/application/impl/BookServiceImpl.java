@@ -37,8 +37,6 @@ public class BookServiceImpl implements BookService {
         book.setAuthor(author);
         book.setAvailableCopies(availableCopies);
         book.setState(BookState.GOOD);
-        book.setCreatedAt(LocalDateTime.now());
-        book.setUpdatedAt(LocalDateTime.now());
 
         return bookRepository.save(book);
     }
@@ -55,7 +53,6 @@ public class BookServiceImpl implements BookService {
         book.setCategory(category);
         book.setAuthor(author);
         book.setAvailableCopies(availableCopies);
-        book.setUpdatedAt(LocalDateTime.now());
 
         return bookRepository.save(book);
     }
@@ -75,7 +72,6 @@ public class BookServiceImpl implements BookService {
         }
 
         book.setAvailableCopies(book.getAvailableCopies() - 1);
-        book.setUpdatedAt(LocalDateTime.now());
 
         return bookRepository.save(book);
     }

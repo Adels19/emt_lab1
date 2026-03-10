@@ -1,17 +1,13 @@
 package mk.ukim.finki.wp.exam.libraryapi.model.domain;
-import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
+
+import jakarta.persistence.Entity;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
 @Data
 @NoArgsConstructor
 @Entity
-public class Country {
-
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private long id;
+public class Country extends BaseAuditableEntity {
 
     private String name;
     private String continent;
@@ -20,5 +16,4 @@ public class Country {
         this.name = name;
         this.continent = continent;
     }
-
 }
